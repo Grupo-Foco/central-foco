@@ -291,7 +291,7 @@ function telaLauncher(){
   let grade;
   if(liberados.length){
     grade = '<div class="grade">'+ liberados.map(a=>
-      '<a class="app" href="'+esc(a.url)+'"'+(a.url==="#"?' onclick="alert(\'Em breve: integração deste módulo.\');return false"':' target="_blank" rel="noopener"')+'>'+
+      '<a class="app" href="'+esc(a.url==="#"?"#":(a.url+(a.url.indexOf("?")>=0?"&":"?")+"from=central"))+'"'+(a.url==="#"?' onclick="alert(\'Em breve: integração deste módulo.\');return false"':'')+'>'+
         '<div class="app-ic">'+a.emoji+'</div>'+
         '<div><div class="app-nome">'+esc(a.nome)+'</div><div class="app-desc">'+esc(a.desc)+'</div></div>'+
       '</a>').join("")+'</div>';
