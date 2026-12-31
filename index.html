@@ -102,7 +102,7 @@
    CENTRAL FOCO — shell de login único + alçada (Fase 0)
    Mesmo Supabase Auth do Safra. Sem tocar na produção.
    ═══════════════════════════════════════════════════ */
-const APP_VERSION = "0.3.0";
+const APP_VERSION = "0.3.1";
 const DEV = "Grupo Foco";
 
 const SUPABASE = {
@@ -412,7 +412,7 @@ function render(){
   if(!Alcada.master()){
     const libs = APPS.filter(a=>Alcada.temApp(a.id));
     if(libs.length===1 && libs[0].url!=="#"){
-      const u=libs[0].url; location.href = u + (u.indexOf("?")>=0?"&":"?") + "from=central"; return;
+      const u=libs[0].url; location.href = u + (u.indexOf("?")>=0?"&":"?") + "from=central&solo=1"; return;
     }
   }
   app.innerHTML=telaLauncher();
