@@ -19,17 +19,16 @@ const KAFU_URL  = "https://kafucdhwbgpdwefkxlta.supabase.co";
 const ZDCKR_URL = "https://zdckrfthpfpnzcxzaghd.supabase.co";
 const BUCKET = "comprovantes";
 
-function perguntaOculta(label){
+function pergunta(label){
   return new Promise(res=>{
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-    process.stdout.write(label);
-    rl._writeToOutput = () => {};               // não ecoa o que é digitado/colado
-    rl.question("", ans => { rl.close(); process.stdout.write("\n"); res((ans||"").trim()); });
+    rl.question(label, ans => { rl.close(); res((ans||"").trim()); });
   });
 }
 
-const KAFU_KEY  = process.env.KAFU_KEY  || await perguntaOculta("Cole a chave SECRET/service_role do kafu (Logística) e Enter: ");
-const ZDCKR_KEY = process.env.ZDCKR_KEY || await perguntaOculta("Cole a chave SECRET (sb_secret_...) do zdckr (compartilhado) e Enter: ");
+console.log("\n== Migração Logística (kafu -> zdckr) ==\n");
+const KAFU_KEY  = process.env.KAFU_KEY  || await pergunta("1) Cole a chave do KAFU (Logística, comeca com eyJ...) e Enter:\n> ");
+const ZDCKR_KEY = process.env.ZDCKR_KEY || await pergunta("\n2) Cole a chave do ZDCKR (compartilhado, sb_secret_...) e Enter:\n> ");
 if(!KAFU_KEY || !ZDCKR_KEY){ console.error("Faltou alguma chave. Rode de novo."); process.exit(1); }
 
 // ordem respeitando as chaves estrangeiras (pais antes dos filhos)
