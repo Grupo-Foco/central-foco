@@ -1,0 +1,69 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview · Home Foco Agro</title>
+<style>
+:root{
+  --verde-escuro:#2f5420; --verde:#4E8530; --verde-claro:#779D45;
+  --bg1:#f7f9f4; --bg2:#eef3e8; --card:#fff; --tinta:#1d2a17; --suave:#728066;
+  --linha:#e6ebe0; --ouro:#C8A84B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:radial-gradient(1000px 500px at 50% -10%,#fff 0%,var(--bg1) 45%,var(--bg2) 100%);
+  color:var(--tinta);min-height:100vh;-webkit-font-smoothing:antialiased}
+.top{display:flex;align-items:center;gap:11px;padding:11px 16px;background:linear-gradient(135deg,var(--verde-escuro),#24401a);color:#fff}
+.top .leaf{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,#f1f6ea,#e3eed6);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.top .leaf svg{width:21px;height:21px}
+.top b{font-size:15px;letter-spacing:.8px;font-weight:800;line-height:1.1}
+.top span{font-size:10px;letter-spacing:1.5px;opacity:.72;text-transform:uppercase}
+.top .dir{margin-left:auto;display:flex;align-items:center;gap:8px}
+.top .pill{font-size:11.5px;padding:6px 11px;border-radius:18px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.top .pill.ghost{background:transparent}
+.top .pill svg{width:13px;height:13px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 26px}
+.ola{font-size:16px;font-weight:700;color:var(--verde-escuro);margin:2px 2px 14px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+@media(min-width:560px){.grade{grid-template-columns:repeat(5,1fr)}}
+.card{background:var(--card);border:1.5px solid var(--linha);border-radius:14px;padding:13px 8px;
+  text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:8px;
+  transition:all .15s;position:relative;cursor:pointer}
+.card:hover{border-color:var(--verde-claro);transform:translateY(-2px);box-shadow:0 8px 18px rgba(56,101,35,.12)}
+.ic{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;
+  background:linear-gradient(135deg,var(--verde-claro),var(--verde-escuro));box-shadow:0 4px 10px rgba(56,101,35,.18)}
+.ic.ouro{background:linear-gradient(135deg,#d9bd63,#9c7e2e)}
+.ic svg{width:24px;height:24px}
+.card h3{font-size:12.5px;font-weight:600;text-align:center;line-height:1.2}
+.badge{position:absolute;top:8px;right:8px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;
+  background:#c0392b;color:#fff;font-size:10px;font-weight:700;line-height:19px;text-align:center}
+.badge.ouro{background:var(--ouro)}
+.nota{text-align:center;color:#a7b09c;font-size:11px;margin-top:20px}
+</style></head>
+<body>
+<div class="top">
+  <div class="leaf"><svg viewBox="-5 -5 110 110"><defs><linearGradient id="g1" x1="5%" y1="95%" x2="95%" y2="5%"><stop offset="0" stop-color="#779D45"/><stop offset="1" stop-color="#A8C46E"/></linearGradient><linearGradient id="g2" x1="0%" y1="100%" x2="85%" y2="15%"><stop offset="0" stop-color="#386523"/><stop offset="1" stop-color="#4E8530"/></linearGradient></defs><path d="M0.9,71 C1,53 12,36 27,30 C50,21 76,11 99,0 C101,5 100.5,9.5 97,13.5 C93,25 79,39 67,42 C59,44 49,57 40,63 C27,67.5 11,72.5 5,84 C3.2,82.5 1.3,79 0.9,71 Z" fill="url(#g1)"/><path d="M64,42.5 C52,45.5 33,49.5 23,53 C14,57.5 8,60.5 5,66 C3,70.5 1.4,74.5 0.9,78 C2,80.5 3.8,82.5 5,84 C8.5,75 15,69 23,66.5 C33,63.5 42,60 52,54 C57,50.5 61,46.5 64,42.5 Z" fill="url(#g2)"/></svg></div>
+  <div><b>FOCO AGRO</b><br><span>Financeiro</span></div>
+  <div class="dir">
+    <button class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Central</button>
+    <button class="pill ghost">Sair</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="ola">Olá, Rodolfo 👋</div>
+
+  <div class="grade">
+    <a class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div><h3>Novo lançamento</h3></a>
+    <a class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><h3>Painel</h3></a>
+    <a class="card"><span class="badge">15</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2V4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Pendentes</h3></a>
+    <a class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7L13 15l-4-4-6 6"/><path d="M14 7h7v7"/></svg></div><h3>Receitas</h3></a>
+    <a class="card"><span class="badge ouro">7</span><div class="ic ouro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V10l8-5 8 5v11M9 21v-6h6v6"/></svg></div><h3>Endividamento</h3></a>
+    <a class="card"><span class="badge ouro">25</span><div class="ic ouro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Seguros</h3></a>
+    <a class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><h3>Relatórios</h3></a>
+    <a class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a4 4 0 01-4 4H7l-4 3V7a4 4 0 014-4h8"/><path d="M16 3l5 5"/></svg></div><h3>Conciliação</h3></a>
+    <a class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Auditoria</h3></a>
+    <a class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div><h3>Config</h3></a>
+  </div>
+
+  <p class="nota">Preview — Home do Foco Agro (cabe tudo numa tela) · a Logística seguiria o mesmo padrão</p>
+</div>
+</body></html>

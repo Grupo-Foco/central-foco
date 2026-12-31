@@ -108,7 +108,7 @@
    CENTRAL FOCO — shell de login único + alçada (Fase 0)
    Mesmo Supabase Auth do Safra. Sem tocar na produção.
    ═══════════════════════════════════════════════════ */
-const APP_VERSION = "0.4.0";
+const APP_VERSION = "0.4.1";
 const DEV = "Grupo Foco";
 
 const SUPABASE = {
@@ -461,5 +461,6 @@ function render(){
   render();
 })();
 </script>
+  <script>if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
