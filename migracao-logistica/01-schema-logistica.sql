@@ -74,7 +74,15 @@ create table if not exists logistica.fretes (
   lancador text,
   created_at timestamptz not null default now(),
   tipo text default 'SIMPLES',
-  viagens int default 1
+  viagens int default 1,
+  anexo text,
+  peso numeric(14,3),
+  preco_ton numeric(14,2),
+  data_pagamento date,
+  desconto1 numeric(14,2),
+  desconto2 numeric(14,2),
+  desconto1_obs text,
+  desconto2_obs text
 );
 
 create table if not exists logistica.receita_parcelas (
@@ -116,7 +124,10 @@ create table if not exists logistica.despesas (
   lancador text,
   created_at timestamptz not null default now(),
   titulo text,
-  origem text
+  origem text,
+  juros numeric(14,2),
+  codigo_barras text,
+  comprovante text
 );
 
 create table if not exists logistica.endividamento (
@@ -131,7 +142,10 @@ create table if not exists logistica.endividamento (
   status text not null default 'ATIVO',
   observacao text,
   lancador text,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  anexo text,
+  saldo_quitacao numeric(14,2),
+  data_quitacao date
 );
 
 create table if not exists logistica.endividamento_parcelas (
