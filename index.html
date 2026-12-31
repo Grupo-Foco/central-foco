@@ -102,7 +102,7 @@
    CENTRAL FOCO — shell de login único + alçada (Fase 0)
    Mesmo Supabase Auth do Safra. Sem tocar na produção.
    ═══════════════════════════════════════════════════ */
-const APP_VERSION = "0.2.0";
+const APP_VERSION = "0.2.1";
 const DEV = "Grupo Foco";
 
 const SUPABASE = {
@@ -267,7 +267,6 @@ function telaLogin(){
       '<div id="lg-erro" class="erro"></div>'+
     '</div>'+
     '<button class="btn btn-primary" id="lg-btn" onclick="enviarLogin()">Entrar</button>'+
-    '<div class="preview"><div class="preview-t">Tudo em um só lugar</div><div class="preview-row">'+prev+'</div></div>'+
     '<p class="ver">versão '+APP_VERSION+' · '+DEV+' · ambiente de teste</p>';
 }
 async function enviarLogin(){
