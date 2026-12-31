@@ -1,26 +1,36 @@
 // ════════════════════════════════════════════════════════════
-// CONSOLIDAÇÃO LOGÍSTICA · Passo 2 — copia dados + storage kafu → zdckr
+// CONSOLIDAÇÃO LOGÍSTICA · copia dados + storage kafu → zdckr
 // Node 20+ (fetch nativo). Sem dependências.
 //
-// As chaves NÃO ficam no código. Rode assim no seu Mac:
+// Como usar (sem mexer em aspas/export):
+//   1) node migrar.mjs
+//   2) cole a chave do kafu quando pedir, Enter
+//   3) cole a chave do zdckr quando pedir, Enter
+// (as chaves NÃO aparecem na tela e NÃO ficam salvas em lugar nenhum)
 //
-//   export KAFU_URL="https://kafucdhwbgpdwefkxlta.supabase.co"
-//   export KAFU_KEY="<service_role / secret do projeto Logística (kafu)>"
-//   export ZDCKR_URL="https://zdckrfthpfpnzcxzaghd.supabase.co"
-//   export ZDCKR_KEY="<secret key sb_secret_... do projeto compartilhado (zdckr)>"
-//   node migrar.mjs
-//
-// Pré-requisitos (eu faço antes): schema "logistica" criado no zdckr,
-// "logistica" nas Exposed schemas, e o bucket "comprovantes" criado no zdckr.
-//
-// Seguro: é re-executável (faz upsert por id / upsert de arquivo). Só LÊ do kafu.
+// Pré-requisitos (já feitos): schema "logistica" no zdckr, schema exposto
+// na Data API e bucket "comprovantes" criado no zdckr.
+// Seguro: só LÊ do kafu; é re-executável (upsert por id / upsert de arquivo).
 // ════════════════════════════════════════════════════════════
 
-const KAFU_URL  = req("KAFU_URL");
-const KAFU_KEY  = req("KAFU_KEY");
-const ZDCKR_URL = req("ZDCKR_URL");
-const ZDCKR_KEY = req("ZDCKR_KEY");
+import readline from "node:readline";
+
+const KAFU_URL  = "https://kafucdhwbgpdwefkxlta.supabase.co";
+const ZDCKR_URL = "https://zdckrfthpfpnzcxzaghd.supabase.co";
 const BUCKET = "comprovantes";
+
+function perguntaOculta(label){
+  return new Promise(res=>{
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    process.stdout.write(label);
+    rl._writeToOutput = () => {};               // não ecoa o que é digitado/colado
+    rl.question("", ans => { rl.close(); process.stdout.write("\n"); res((ans||"").trim()); });
+  });
+}
+
+const KAFU_KEY  = process.env.KAFU_KEY  || await perguntaOculta("Cole a chave SECRET/service_role do kafu (Logística) e Enter: ");
+const ZDCKR_KEY = process.env.ZDCKR_KEY || await perguntaOculta("Cole a chave SECRET (sb_secret_...) do zdckr (compartilhado) e Enter: ");
+if(!KAFU_KEY || !ZDCKR_KEY){ console.error("Faltou alguma chave. Rode de novo."); process.exit(1); }
 
 // ordem respeitando as chaves estrangeiras (pais antes dos filhos)
 const TABELAS = [
@@ -30,13 +40,11 @@ const TABELAS = [
   "comissao_fechamento", "posicionamento", "lancamentos_pendentes",
 ];
 
-function req(n){ const v = process.env[n]; if(!v){ console.error(`Falta a variável de ambiente ${n}`); process.exit(1); } return v; }
 const h = (key, extra={}) => ({ apikey: key, Authorization: `Bearer ${key}`, ...extra });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function lerPagina(tabela, offset, limit){
-  const r = await fetch(`${KAFU_URL}/rest/v1/${tabela}?select=*&order=id.asc&limit=${limit}&offset=${offset}`,
-    { headers: h(KAFU_KEY) });
+  const r = await fetch(`${KAFU_URL}/rest/v1/${tabela}?select=*&order=id.asc&limit=${limit}&offset=${offset}`, { headers: h(KAFU_KEY) });
   if(!r.ok) throw new Error(`ler ${tabela}: ${r.status} ${await r.text()}`);
   return r.json();
 }
@@ -49,13 +57,11 @@ async function gravarLote(tabela, linhas){
   });
   if(!r.ok) throw new Error(`gravar ${tabela}: ${r.status} ${await r.text()}`);
 }
-
 async function copiarTabela(tabela){
   const limit = 1000; let offset = 0, total = 0;
   for(;;){
     const linhas = await lerPagina(tabela, offset, limit);
     if(!linhas.length) break;
-    // grava em lotes menores pra não estourar payload
     for(let i=0;i<linhas.length;i+=500) await gravarLote(tabela, linhas.slice(i,i+500));
     total += linhas.length; offset += limit;
     if(linhas.length < limit) break;
@@ -66,8 +72,7 @@ async function copiarTabela(tabela){
 
 // ───── Storage ─────
 async function listarPasta(prefix){
-  const out = [];
-  let offset = 0; const limit = 100;
+  const out = []; let offset = 0; const limit = 100;
   for(;;){
     const r = await fetch(`${KAFU_URL}/storage/v1/object/list/${BUCKET}`, {
       method: "POST",
@@ -79,7 +84,7 @@ async function listarPasta(prefix){
     if(!itens.length) break;
     for(const it of itens){
       const caminho = prefix ? `${prefix}/${it.name}` : it.name;
-      if(it.id === null && it.metadata == null) out.push(...await listarPasta(caminho)); // pasta → recursão
+      if(it.id === null && it.metadata == null) out.push(...await listarPasta(caminho));
       else out.push(caminho);
     }
     if(itens.length < limit) break;
@@ -93,9 +98,7 @@ async function copiarArquivo(caminho){
   const buf = Buffer.from(await dl.arrayBuffer());
   const ct = dl.headers.get("content-type") || "application/octet-stream";
   const up = await fetch(`${ZDCKR_URL}/storage/v1/object/${BUCKET}/${encodeURI(caminho)}`, {
-    method: "POST",
-    headers: h(ZDCKR_KEY, { "Content-Type": ct, "x-upsert":"true" }),
-    body: buf,
+    method: "POST", headers: h(ZDCKR_KEY, { "Content-Type": ct, "x-upsert":"true" }), body: buf,
   });
   if(!up.ok) throw new Error(`subir ${caminho}: ${up.status} ${await up.text()}`);
 }
@@ -105,8 +108,7 @@ async function copiarStorage(){
   console.log(`  ${arquivos.length} arquivos. Copiando (5 em paralelo)…`);
   let ok = 0; const falhas = [];
   for(let i=0;i<arquivos.length;i+=5){
-    const lote = arquivos.slice(i, i+5);
-    await Promise.all(lote.map(async f => {
+    await Promise.all(arquivos.slice(i, i+5).map(async f => {
       try{ await copiarArquivo(f); ok++; }
       catch(e){ falhas.push(f); console.error(`  ❌ ${f}: ${e.message}`); }
     }));
@@ -118,7 +120,7 @@ async function copiarStorage(){
 }
 
 async function run(){
-  console.log("📦 Copiando dados kafu → zdckr (schema logistica)…");
+  console.log("\n📦 Copiando dados kafu → zdckr (schema logistica)…");
   let linhas = 0;
   for(const t of TABELAS) linhas += await copiarTabela(t);
   console.log(`\nTotal de linhas: ${linhas}`);
@@ -127,6 +129,6 @@ async function run(){
   console.log(`Dados:   ${linhas} linhas em ${TABELAS.length} tabelas`);
   console.log(`Storage: ${st.ok}/${st.total} arquivos`);
   if(st.falhas.length){ console.log(`\n⚠️  ${st.falhas.length} arquivos falharam — rode de novo (é idempotente) para repetir só os que faltam.`); process.exit(2); }
-  console.log("\n🌱 Cópia concluída. Me avise para eu resetar as sequências e repontar o app.");
+  console.log("\n🌱 Cópia concluída. Me avise (cole este resumo) para eu seguir.");
 }
 run().catch(e => { console.error("\nErro:", e.message); process.exit(1); });
