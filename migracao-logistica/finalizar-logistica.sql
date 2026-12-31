@@ -14,6 +14,10 @@ create policy "comprovantes anon all" on storage.objects
   with check (bucket_id = 'comprovantes');
 -- (temporário — espelha o kafu; na fase de endurecimento troca por URL assinada + RLS por alçada)
 
+-- 1b) COLETOR DE E-MAIL: deixar a função de inbox chamável pela chave pública
+--     (amanhã o coletor só troca a URL p/ o zdckr + header "Content-Profile: logistica")
+grant execute on function logistica.gf_inbox_add(jsonb) to anon;
+
 -- 2) SEQUÊNCIAS: avançar para max(id)+1 (os dados vieram com os ids originais)
 do $$
 declare t text; seq text; mx bigint;
