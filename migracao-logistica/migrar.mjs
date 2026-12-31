@@ -26,9 +26,11 @@ function pergunta(label){
   });
 }
 
+const soASCII = s => (s||"").replace(/[^\x21-\x7E]/g, "");   // remove espaços/invisíveis colados junto
 console.log("\n== Migração Logística (kafu -> zdckr) ==\n");
-const KAFU_KEY  = process.env.KAFU_KEY  || await pergunta("1) Cole a chave do KAFU (Logística, comeca com eyJ...) e Enter:\n> ");
-const ZDCKR_KEY = process.env.ZDCKR_KEY || await pergunta("\n2) Cole a chave do ZDCKR (compartilhado, sb_secret_...) e Enter:\n> ");
+const KAFU_KEY  = soASCII(process.env.KAFU_KEY  || await pergunta("1) Cole a chave do KAFU (Logística, comeca com eyJ...) e Enter:\n> "));
+const ZDCKR_KEY = soASCII(process.env.ZDCKR_KEY || await pergunta("\n2) Cole a chave do ZDCKR (compartilhado, sb_secret_...) e Enter:\n> "));
+console.log(`\n(ok: kafu ${KAFU_KEY.slice(0,6)}…${KAFU_KEY.length} chars · zdckr ${ZDCKR_KEY.slice(0,10)}…${ZDCKR_KEY.length} chars)`);
 if(!KAFU_KEY || !ZDCKR_KEY){ console.error("Faltou alguma chave. Rode de novo."); process.exit(1); }
 
 // ordem respeitando as chaves estrangeiras (pais antes dos filhos)
