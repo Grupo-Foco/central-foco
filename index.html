@@ -7,60 +7,82 @@
 <title>Central FOCO</title>
 <style>
   :root{
-    --verde-escuro:#386523; --verde:#4E8530; --verde-claro:#779D45;
+    --verde-escuro:#2f5420; --verde:#4E8530; --verde-claro:#779D45;
     --folha1:#8CB055; --folha2:#A8C46E;
-    --bg:#f4f6f1; --card:#fff; --tinta:#1d2a17; --suave:#6d7a63;
-    --linha:#e3e8dd; --erro:#b4231f; --radius:16px;
+    --bg1:#f7f9f4; --bg2:#eef3e8; --card:#fff; --tinta:#1d2a17; --suave:#728066;
+    --linha:#e6ebe0; --erro:#b4231f; --radius:18px;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg);color:var(--tinta);line-height:1.45;
-    -webkit-font-smoothing:antialiased}
+    background:radial-gradient(1200px 600px at 50% -8%, #ffffff 0%, var(--bg1) 45%, var(--bg2) 100%);
+    color:var(--tinta);line-height:1.45;-webkit-font-smoothing:antialiased}
   .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
-  .caixa{width:100%;max-width:400px;background:var(--card);border-radius:var(--radius);
-    box-shadow:0 10px 40px rgba(40,70,25,.10);padding:30px 26px;border:1px solid var(--linha)}
-  .topo{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:18px}
-  .topo svg{width:58px;height:58px;filter:drop-shadow(0 3px 6px rgba(56,101,35,.25))}
-  .topo b{font-size:22px;letter-spacing:.5px;color:var(--verde-escuro);font-weight:800}
-  .topo span{font-size:12px;letter-spacing:2px;color:var(--suave);text-transform:uppercase;font-weight:600}
-  h2{font-size:18px;margin:2px 0 4px;color:var(--tinta)}
-  .nota{font-size:13px;color:var(--suave);margin-bottom:16px}
-  .frm{display:flex;flex-direction:column;gap:13px;margin-bottom:6px}
-  label{display:block;font-size:12.5px;font-weight:600;color:var(--suave);margin-bottom:5px}
-  input{width:100%;padding:12px 13px;font-size:16px;border:1.5px solid var(--linha);
-    border-radius:11px;background:#fbfcfa;color:var(--tinta);transition:border-color .15s}
-  input:focus{outline:none;border-color:var(--verde-claro);background:#fff}
+  .caixa{width:100%;max-width:410px;background:var(--card);border-radius:var(--radius);
+    box-shadow:0 18px 50px rgba(40,70,25,.12),0 2px 8px rgba(40,70,25,.06);
+    padding:34px 28px;border:1px solid var(--linha)}
+  /* Marca */
+  .marca{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px}
+  .marca-badge{width:78px;height:78px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,#f1f6ea,#e3eed6);box-shadow:inset 0 0 0 1px rgba(56,101,35,.08),0 6px 16px rgba(56,101,35,.12);margin-bottom:13px}
+  .marca-badge svg{width:46px;height:46px;filter:drop-shadow(0 2px 4px rgba(56,101,35,.25))}
+  .marca b{font-size:23px;letter-spacing:1.5px;color:var(--verde-escuro);font-weight:800}
+  .marca span{font-size:11.5px;letter-spacing:2.5px;color:var(--suave);text-transform:uppercase;font-weight:600;margin-top:3px}
+  .nota{font-size:13px;color:var(--suave);margin-bottom:18px;text-align:center}
+  .frm{display:flex;flex-direction:column;gap:14px;margin-bottom:6px}
+  label{display:block;font-size:12px;font-weight:600;color:var(--suave);margin-bottom:6px;letter-spacing:.2px}
+  input{width:100%;padding:13px 14px;font-size:16px;border:1.5px solid var(--linha);
+    border-radius:12px;background:#fbfcfa;color:var(--tinta);transition:border-color .15s,box-shadow .15s}
+  input:focus{outline:none;border-color:var(--verde-claro);background:#fff;box-shadow:0 0 0 3px rgba(119,157,69,.15)}
   .erro{color:var(--erro);font-size:13px;min-height:18px;font-weight:500}
-  .btn{width:100%;padding:13px;font-size:15.5px;font-weight:700;border:none;border-radius:11px;
-    cursor:pointer;margin-top:12px;transition:filter .15s,transform .05s}
+  .btn{width:100%;padding:14px;font-size:15.5px;font-weight:700;border:none;border-radius:12px;
+    cursor:pointer;margin-top:14px;transition:filter .15s,transform .05s}
   .btn:active{transform:translateY(1px)}
-  .btn-primary{background:linear-gradient(135deg,var(--verde) 0%,var(--verde-escuro) 100%);color:#fff}
-  .btn-primary:disabled{opacity:.6;cursor:default}
-  .btn-ghost{background:transparent;color:var(--suave);font-weight:600;font-size:13.5px;
-    padding:8px;margin-top:4px}
-  .ver{text-align:center;font-size:11px;color:#a7b09c;margin-top:16px}
+  .btn-primary{background:linear-gradient(135deg,var(--verde) 0%,var(--verde-escuro) 100%);color:#fff;
+    box-shadow:0 8px 18px rgba(47,84,32,.22)}
+  .btn-primary:hover{filter:brightness(1.05)}
+  .btn-primary:disabled{opacity:.6;cursor:default;box-shadow:none}
+  .btn-ghost{background:transparent;color:var(--suave);font-weight:600;font-size:13.5px;padding:10px;margin-top:4px}
+  .ver{text-align:center;font-size:11px;color:#a7b09c;margin-top:18px}
+  /* Ícones deslizando sob a marca */
+  .slider{width:100%;max-width:230px;overflow:hidden;margin-top:16px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+  .slider-track{display:flex;gap:16px;width:max-content;animation:slide 11s linear infinite}
+  .slider .ic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--verde-claro),var(--verde-escuro));color:#fff;flex-shrink:0;
+    box-shadow:0 3px 8px rgba(56,101,35,.16)}
+  .slider .ic svg{width:23px;height:23px}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.slider-track{animation:none;justify-content:center;width:100%}}
   /* Launcher */
-  .lc-top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
-  .lc-top svg{width:40px;height:40px}
-  .lc-nome{font-size:15px;font-weight:700;color:var(--verde-escuro)}
-  .lc-perfil{font-size:12px;color:var(--suave)}
-  .grade{display:flex;flex-direction:column;gap:11px;margin:18px 0 4px}
-  .app{display:flex;align-items:center;gap:14px;padding:15px;border:1.5px solid var(--linha);
-    border-radius:13px;background:#fbfcfa;text-decoration:none;color:inherit;transition:all .15s}
-  .app:hover{border-color:var(--verde-claro);background:#fff;transform:translateY(-1px);
-    box-shadow:0 6px 18px rgba(56,101,35,.08)}
-  .app-ic{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;
-    font-size:21px;flex-shrink:0;background:linear-gradient(135deg,var(--verde-claro),var(--verde-escuro))}
-  .app-nome{font-size:15px;font-weight:700}
-  .app-desc{font-size:12.5px;color:var(--suave)}
-  .vazio{text-align:center;padding:26px 10px;color:var(--suave);font-size:13.5px}
+  .lc-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:2px}
+  .lc-badge{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,#f1f6ea,#e3eed6);box-shadow:inset 0 0 0 1px rgba(56,101,35,.08);margin-bottom:9px}
+  .lc-badge svg{width:34px;height:34px}
+  .lc-nome{font-size:19px;font-weight:800;color:var(--verde-escuro);letter-spacing:1px}
+  .lc-acessos{text-align:center;margin:13px 0 2px}
+  .grade{display:flex;flex-direction:column;gap:12px;margin:16px 0 6px}
+  .app{display:flex;align-items:center;gap:15px;padding:15px 16px;border:1.5px solid var(--linha);
+    border-radius:15px;background:#fff;text-decoration:none;color:inherit;transition:all .16s}
+  .app:hover{border-color:var(--verde-claro);transform:translateY(-1px);box-shadow:0 8px 22px rgba(56,101,35,.10)}
+  .app-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;background:linear-gradient(135deg,var(--verde-claro),var(--verde-escuro));color:#fff;
+    box-shadow:0 4px 10px rgba(56,101,35,.18)}
+  .app-ic svg{width:26px;height:26px}
+  .app-tx{flex:1;min-width:0}
+  .app-nome{font-size:15.5px;font-weight:700}
+  .app-desc{font-size:12.5px;color:var(--suave);margin-top:1px}
+  .app-arrow{color:var(--verde-claro);flex-shrink:0}
+  .vazio{text-align:center;padding:28px 10px;color:var(--suave);font-size:13.5px}
   .vazio b{color:var(--tinta)}
-  .sair{text-align:center;margin-top:10px}
-  .sair button{background:none;border:none;color:var(--suave);font-size:13px;cursor:pointer;
-    text-decoration:underline;text-underline-offset:2px}
-  .badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;
-    background:#eef3e7;color:var(--verde);letter-spacing:.5px;margin-left:6px;vertical-align:middle}
+  .rodape{text-align:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--linha)}
+  .rodape-nome{font-size:14px;font-weight:700;color:var(--tinta)}
+  .rodape-perfil{font-size:12px;color:var(--suave);margin-top:1px}
+  .sair-btn{background:none;border:none;color:var(--suave);font-size:12.5px;cursor:pointer;
+    text-decoration:underline;text-underline-offset:2px;margin-top:11px}
+  .badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;
+    background:#eef3e7;color:var(--verde);letter-spacing:.5px;vertical-align:middle}
   .lc-link{background:none;border:none;color:var(--verde);font-size:13px;font-weight:600;cursor:pointer;
     text-decoration:underline;text-underline-offset:2px;padding:0}
   .ac-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
@@ -80,7 +102,7 @@
    CENTRAL FOCO — shell de login único + alçada (Fase 0)
    Mesmo Supabase Auth do Safra. Sem tocar na produção.
    ═══════════════════════════════════════════════════ */
-const APP_VERSION = "0.1.0";
+const APP_VERSION = "0.2.0";
 const DEV = "Grupo Foco";
 
 const SUPABASE = {
@@ -92,10 +114,20 @@ const SUPABASE = {
 /* Apps da plataforma. URL de cada um é ajustável; os tiles só aparecem
    conforme a alçada (default-deny). */
 const APPS = [
-  { id:"safra",     nome:"Safra nas Mãos", desc:"Produção da safra",        emoji:"🌱", url:"https://grupo-foco.github.io/safra-nas-maos/" },
-  { id:"agro",      nome:"Foco Agro",      desc:"Financeiro e lançamentos", emoji:"💰", url:"https://grupo-foco.github.io/Grupo-foco-lancamentos-/" },
-  { id:"logistica", nome:"Foco Logística", desc:"Fretes e logística",       emoji:"🚚", url:"https://grupo-foco.github.io/foco-logistica-lancamentos/" }
+  { id:"safra",     nome:"Safra nas Mãos", desc:"Cargas, lavoura, máquinas",         ic:"safra",     url:"https://grupo-foco.github.io/safra-nas-maos/" },
+  { id:"agro",      nome:"Foco Agro",      desc:"Lançamentos, seguros, relatórios",  ic:"agro",      url:"https://grupo-foco.github.io/Grupo-foco-lancamentos-/" },
+  { id:"logistica", nome:"Foco Logística", desc:"Fretes, receitas, despesas",        ic:"logistica", url:"https://grupo-foco.github.io/foco-logistica-lancamentos/" }
 ];
+
+/* Ícones profissionais (traço branco sobre a casinha verde) */
+const IC = {
+  safra:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M12 20v-9"/><path d="M12 11C12 7 9 4 4 4c0 4.2 3 7 8 7Z"/><path d="M12 11c0-3 2.4-6 7-6 0 3.6-2.6 6-7 6Z"/></svg>',
+  agro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="11" width="3.4" height="7" rx="1"/><rect x="10.3" y="6" width="3.4" height="12" rx="1"/><rect x="15.6" y="9" width="3.4" height="9" rx="1"/></svg>',
+  logistica:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h3.4l3.1 3.1V16H14z"/><circle cx="7" cy="18" r="1.9"/><circle cx="18" cy="18" r="1.9"/></svg>'
+};
+const ARROW='<svg class="app-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+function nomeCurto(n){ if(!n) return ""; const p=String(n).trim().split(/\s+/); if(p.length<=2) return p.join(" ");
+  return p[0]+" "+p.slice(1,-1).map(x=>x[0].toUpperCase()+".").join(" ")+" "+p[p.length-1]; }
 
 const FOLHA='<svg viewBox="-5 -5 110 110"><defs><linearGradient id="g1" x1="5%" y1="95%" x2="95%" y2="5%"><stop offset="0" stop-color="#779D45"/><stop offset=".5" stop-color="#8CB055"/><stop offset="1" stop-color="#A8C46E"/></linearGradient><linearGradient id="g2" x1="0%" y1="100%" x2="85%" y2="15%"><stop offset="0" stop-color="#386523"/><stop offset="1" stop-color="#4E8530"/></linearGradient></defs><path d="M0.9,71 C1,53 12,36 27,30 C50,21 76,11 99,0 C101,5 100.5,9.5 97,13.5 C93,25 79,39 67,42 C59,44 49,57 40,63 C27,67.5 11,72.5 5,84 C3.2,82.5 1.3,79 0.9,71 Z" fill="url(#g1)"/><path d="M64,42.5 C52,45.5 33,49.5 23,53 C14,57.5 8,60.5 5,66 C3,70.5 1.4,74.5 0.9,78 C2,80.5 3.8,82.5 5,84 C8.5,75 15,69 23,66.5 C33,63.5 42,60 52,54 C57,50.5 61,46.5 64,42.5 Z" fill="url(#g2)"/></svg>';
 
@@ -221,8 +253,10 @@ const Alcada = {
 /* ── Telas ──────────────────────────────────── */
 function telaLogin(){
   const ult = Store.get("cf_ult_id","");
-  return '<div class="topo">'+FOLHA+'<b>CENTRAL FOCO</b><span>Grupo Foco</span></div>'+
-    '<h2>Entrar</h2><p class="nota">Use seu <b>CPF</b> (só números). No 1º acesso a senha são os <b>5 primeiros dígitos</b> do seu CPF.</p>'+
+  const ics = APPS.map(a=>'<div class="ic">'+IC[a.ic]+'</div>').join("");
+  return '<div class="marca"><div class="marca-badge">'+FOLHA+'</div><b>CENTRAL FOCO</b><span>Grupo Foco</span>'+
+      '<div class="slider"><div class="slider-track">'+ics+ics+'</div></div></div>'+
+    '<p class="nota">Entre com seu <b>CPF</b> (só números). No 1º acesso, a senha são os <b>5 primeiros dígitos</b> do seu CPF.</p>'+
     '<div class="frm">'+
       '<div><label for="lg-id">CPF ou e-mail</label>'+
         '<input id="lg-id" inputmode="numeric" autocomplete="username" value="'+esc(ult)+'" placeholder="000.000.000-00" '+
@@ -233,6 +267,7 @@ function telaLogin(){
       '<div id="lg-erro" class="erro"></div>'+
     '</div>'+
     '<button class="btn btn-primary" id="lg-btn" onclick="enviarLogin()">Entrar</button>'+
+    '<div class="preview"><div class="preview-t">Tudo em um só lugar</div><div class="preview-row">'+prev+'</div></div>'+
     '<p class="ver">versão '+APP_VERSION+' · '+DEV+' · ambiente de teste</p>';
 }
 async function enviarLogin(){
@@ -267,8 +302,8 @@ async function enviarLogin(){
 
 function telaTrocarSenha(){
   const nome=Alcada.nome();
-  return '<div class="topo">'+FOLHA+'<b>CENTRAL FOCO</b><span>Grupo Foco</span></div>'+
-    '<h2>Crie sua senha</h2>'+
+  return '<div class="marca"><div class="marca-badge">'+FOLHA+'</div><b>CENTRAL FOCO</b><span>Grupo Foco</span></div>'+
+    '<h2 style="font-size:18px;text-align:center;margin-bottom:4px">Crie sua senha</h2>'+
     '<p class="nota">'+(nome?('Olá, '+esc(String(nome).split(" ")[0])+'. '):'')+
       'Este é seu primeiro acesso. Defina uma senha só sua (mínimo 6 caracteres).</p>'+
     '<div class="frm">'+
@@ -296,24 +331,25 @@ async function gravarNovaSenha(){
 }
 
 function telaLauncher(){
-  const nome=Alcada.nome()||"", pnome=nome?String(nome).split(" ")[0]:"";
+  const nomeFull=Alcada.nome()||"";
   const liberados = APPS.filter(a=>Alcada.temApp(a.id));
   let grade;
   if(liberados.length){
     grade = '<div class="grade">'+ liberados.map(a=>
       '<a class="app" href="'+esc(a.url==="#"?"#":(a.url+(a.url.indexOf("?")>=0?"&":"?")+"from=central"))+'"'+(a.url==="#"?' onclick="alert(\'Em breve: integração deste módulo.\');return false"':'')+'>'+
-        '<div class="app-ic">'+a.emoji+'</div>'+
-        '<div><div class="app-nome">'+esc(a.nome)+'</div><div class="app-desc">'+esc(a.desc)+'</div></div>'+
+        '<div class="app-ic">'+IC[a.ic]+'</div>'+
+        '<div class="app-tx"><div class="app-nome">'+esc(a.nome)+'</div><div class="app-desc">'+esc(a.desc)+'</div></div>'+
+        ARROW+
       '</a>').join("")+'</div>';
   }else{
     grade = '<div class="vazio"><b>Seu acesso ainda não foi liberado.</b><br>Fale com o gestor para liberar seus módulos.</div>';
   }
-  return '<div class="lc-top">'+FOLHA.replace('width:58px','')+
-      '<div><div class="lc-nome">Central FOCO</div><div class="lc-perfil">'+
-      (pnome?esc(pnome)+' · ':'')+esc(Alcada.rotuloPerfil())+'</div></div></div>'+
-    (Alcada.master()?'<div style="text-align:right;margin:10px 0 0"><button class="lc-link" onclick="abrirAcessos()">⚙ Acessos da equipe</button></div>':'')+
+  return '<div class="lc-head"><div class="lc-badge">'+FOLHA+'</div><div class="lc-nome">CENTRAL FOCO</div></div>'+
+    (Alcada.master()?'<div class="lc-acessos"><button class="lc-link" onclick="abrirAcessos()">⚙ Acessos da equipe</button></div>':'')+
     grade+
-    '<div class="sair"><button onclick="Auth.sair();render()">Sair</button></div>'+
+    '<div class="rodape"><div class="rodape-nome">'+esc(nomeCurto(nomeFull))+'</div>'+
+      '<div class="rodape-perfil">'+esc(Alcada.rotuloPerfil())+'</div>'+
+      '<button class="sair-btn" onclick="Auth.sair();render()">Sair</button></div>'+
     '<p class="ver">versão '+APP_VERSION+' · '+DEV+' · ambiente de teste</p>';
 }
 
