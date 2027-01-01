@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#386523">
 <title>Central FOCO</title>
+<link rel="icon" type="image/svg+xml" href="foco-icon.svg">
+<link rel="mask-icon" href="foco-mask.svg" color="#22392B">
+<link rel="apple-touch-icon" href="foco-icon.svg">
 <style>
   :root{
     --verde-escuro:#2f5420; --verde:#4E8530; --verde-claro:#779D45;
@@ -108,7 +111,7 @@
    CENTRAL FOCO — shell de login único + alçada (Fase 0)
    Mesmo Supabase Auth do Safra. Sem tocar na produção.
    ═══════════════════════════════════════════════════ */
-const APP_VERSION = "0.4.1";
+const APP_VERSION = "0.4.2";
 const DEV = "Grupo Foco";
 
 const SUPABASE = {
@@ -129,7 +132,8 @@ const APPS = [
 const IC = {
   safra:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M12 20v-9"/><path d="M12 11C12 7 9 4 4 4c0 4.2 3 7 8 7Z"/><path d="M12 11c0-3 2.4-6 7-6 0 3.6-2.6 6-7 6Z"/></svg>',
   agro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="11" width="3.4" height="7" rx="1"/><rect x="10.3" y="6" width="3.4" height="12" rx="1"/><rect x="15.6" y="9" width="3.4" height="9" rx="1"/></svg>',
-  logistica:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h3.4l3.1 3.1V16H14z"/><circle cx="7" cy="18" r="1.9"/><circle cx="18" cy="18" r="1.9"/></svg>'
+  logistica:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h3.4l3.1 3.1V16H14z"/><circle cx="7" cy="18" r="1.9"/><circle cx="18" cy="18" r="1.9"/></svg>',
+  estoque:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/><path d="M7.5 5.5 16.5 10.5"/></svg>'
 };
 const ARROW='<svg class="app-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 function nomeCurto(n){ if(!n) return ""; const p=String(n).trim().split(/\s+/); if(p.length<=2) return p.join(" ");
@@ -159,7 +163,8 @@ const MI_PATHS = {
 const MODS = {
   safra:['sprout','truck','fuel','coin','clip'],
   agro:['grid','inbox','trend','shield','download'],
-  logistica:['grid','target','coin','swap','download']
+  logistica:['grid','target','coin','swap','download'],
+  estoque:['folder','gear','fuel','coin','grid']
 };
 function appSlider(id){
   const list=MODS[id]||[]; if(!list.length) return "";
@@ -372,12 +377,17 @@ function telaLauncher(){
   const liberados = APPS.filter(a=>Alcada.temApp(a.id));
   let grade;
   if(liberados.length){
+    const extra = Alcada.temApp("safra") ? (
+      '<a class="app" href="https://grupo-foco.github.io/safra-nas-maos/?from=central&ir=estoque">'+
+        '<div class="app-ic">'+IC.estoque+'</div>'+
+        '<div class="app-tx"><div class="app-nome">Estoque Foco</div><div class="app-desc">Peças por fazenda · entra pela nota, baixa na máquina</div>'+appSlider("estoque")+'</div>'+
+        ARROW+'</a>') : "";
     grade = '<div class="grade">'+ liberados.map(a=>
       '<a class="app" href="'+esc(a.url==="#"?"#":(a.url+(a.url.indexOf("?")>=0?"&":"?")+"from=central"))+'"'+(a.url==="#"?' onclick="alert(\'Em breve: integração deste módulo.\');return false"':'')+'>'+
         '<div class="app-ic">'+IC[a.ic]+'</div>'+
         '<div class="app-tx"><div class="app-nome">'+esc(a.nome)+'</div><div class="app-desc">'+esc(a.desc)+'</div>'+appSlider(a.id)+'</div>'+
         ARROW+
-      '</a>').join("")+'</div>';
+      '</a>').join("")+extra+'</div>';
   }else{
     grade = '<div class="vazio"><b>Seu acesso ainda não foi liberado.</b><br>Fale com o gestor para liberar seus módulos.</div>';
   }
